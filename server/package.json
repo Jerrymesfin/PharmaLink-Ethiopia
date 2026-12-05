@@ -8,7 +8,7 @@
     "start": "node src/server.js",
     "db:migrate": "node src/config/migrate.js",
     "db:seed": "node scripts/seed.js",
-    "test": "node --import ./test/setup.js --test test/app.test.js",
+    "test": "node --import ./test/setup.js --test test/app.test.js test/auth-users.test.js",
     "test:db": "node --test test/schema.test.js"
   },
   "engines": {

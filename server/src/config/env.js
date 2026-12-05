@@ -38,10 +38,10 @@ export const env = {
   },
 };
 
-export function assertProductionSecrets() {
+export function assertSecrets() {
+  required('JWT_SECRET');
+  if (env.jwtSecret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
   if (env.nodeEnv === 'production') {
-    required('JWT_SECRET');
-    if (env.jwtSecret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
     required('DB_PASSWORD');
     if (env.clientOrigin.startsWith('http://')) {
       throw new Error('CLIENT_ORIGIN must use HTTPS in production');

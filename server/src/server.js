@@ -1,8 +1,8 @@
 import { createApp } from './app.js';
 import { closePool } from './config/db.js';
-import { assertProductionSecrets, env } from './config/env.js';
+import { assertSecrets, env } from './config/env.js';
 
-assertProductionSecrets();
+assertSecrets();
 const server = createApp().listen(env.port, () => {
   console.log(`PharmaLink API listening on http://localhost:${env.port}`);
 });
