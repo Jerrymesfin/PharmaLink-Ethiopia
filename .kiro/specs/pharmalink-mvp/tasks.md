@@ -12,31 +12,31 @@ React (Vite) + Express + MySQL modular monolith implementing the PharmaLink Ethi
 
 ## Tasks
 
-- [ ] 1. Scaffold project structure and tooling
-  - [ ] 1.1 Create `client/` (Vite React) and `server/` (Express) package scaffolds with the directory structure from design.md
-  - [ ] 1.2 Add server config (`config/`) reading environment variables, `.env.example`, `.gitignore` entries for `.env`, and MySQL connection pool setup
-  - [ ] 1.3 Create the Express app with `/api` prefix, CORS, security headers, JSON parsing, and the central error handler middleware
+- [x] 1. Scaffold project structure and tooling
+  - [x] 1.1 Create `client/` (Vite React) and `server/` (Express) package scaffolds with the directory structure from design.md
+  - [x] 1.2 Add server config (`config/`) reading environment variables, `.env.example`, `.gitignore` entries for `.env`, and MySQL connection pool setup
+  - [x] 1.3 Create the Express app with `/api` prefix, CORS, security headers, JSON parsing, and the central error handler middleware
 
   _Requirements: 10.5, 10.7_
 
 - [ ] 2. Database schema and migrations
-  - [ ] 2.1 Create migration SQL for `users`, `pharmacies`, `verification_documents`, `pharmacy_employees`, `medicines`, `listings`, `reports`, `audit_logs` per the data model, with foreign keys, unique constraints, and indexes
-  - [ ] 2.2 Seed script for an initial administrator account and a small medicine catalog sample
+  - [x] 2.1 Create migration SQL for `users`, `pharmacies`, `verification_documents`, `pharmacy_employees`, `medicines`, `listings`, `reports`, `audit_logs` per the data model, with foreign keys, unique constraints, and indexes
+  - [x] 2.2 Seed script for an initial administrator account and a small medicine catalog sample
   - [ ] 2.3 Verify migrations and seeds run cleanly against a local MySQL test database
 
   _Requirements: 5.2, 9.1_
 
-- [ ] 3. Authentication module
-  - [ ] 3.1 Implement `auth` module: register, login, logout, session endpoints with bcrypt hashing and JWT in HTTP-only SameSite cookies
-  - [ ] 3.2 Implement `authenticate` middleware (JWT validation) and `authorize` middleware (role + pharmacy ownership/employment checks)
-  - [ ] 3.3 Add rate limiting on auth endpoints and generic credential-failure responses (no email/password reveal)
-  - [ ] 3.4 API tests: register/login/logout happy path, wrong credentials, duplicate email, unauthenticated protected request
+- [x] 3. Authentication module
+  - [x] 3.1 Implement `auth` module: register, login, logout, session endpoints with bcrypt hashing and JWT in HTTP-only SameSite cookies
+  - [x] 3.2 Implement `authenticate` middleware (JWT validation) and `authorize` middleware (role + pharmacy ownership/employment checks)
+  - [x] 3.3 Add rate limiting on auth endpoints and generic credential-failure responses (no email/password reveal)
+  - [x] 3.4 API tests: register/login/logout happy path, wrong credentials, duplicate email, unauthenticated protected request
 
   _Requirements: 9.1–9.6, 2.1–2.3_
 
-- [ ] 4. Customer accounts module
-  - [ ] 4.1 Implement `users` module: get/update own profile, update credentials (verify current password, re-hash new)
-  - [ ] 4.2 API tests: profile update validation, credential update requiring current password, cross-user access denied
+- [x] 4. Customer accounts module
+  - [x] 4.1 Implement `users` module: get/update own profile, update credentials (verify current password, re-hash new)
+  - [x] 4.2 API tests: profile update validation, credential update requiring current password, cross-user access denied
 
   _Requirements: 2.4, 2.5, 9.4_
 

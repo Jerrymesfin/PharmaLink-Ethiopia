@@ -80,6 +80,8 @@ erDiagram
     varchar email UK
     varchar password_hash
     enum role "customer|pharmacy_owner|pharmacy_employee|admin"
+    boolean is_active
+    int token_version
     timestamps created_at updated_at
   }
   pharmacies {
@@ -150,7 +152,7 @@ erDiagram
   }
 ```
 
-Key constraints: `listings(pharmacy_id, medicine_id)` uniqueness; foreign keys on all relations; indexes on `medicines(name)`, `listings(medicine_id)`, `pharmacies(city, verification_status)`, `users(email)`.
+Key constraints: `listings(pharmacy_id, medicine_id)` uniqueness; foreign keys on all relations; indexes on `medicines(name)`, `listings(medicine_id)`, `pharmacies(city, verification_status)`, `users(email)`. A database trigger rejects listing inserts for inactive catalog medicines.
 
 ### Frontend Components
 
@@ -166,7 +168,7 @@ Central Express error handler maps service errors to responses: 400 validation, 
 
 ## Security Design
 
-- bcrypt password hashing; JWT in HTTP-only, SameSite=Strict cookies (Secure in production).
+- bcrypt password hashing; JWT in HTTP-only, SameSite=Strict cookies (Secure in production). Each token carries the user's `token_version`; logout and credential changes increment it to invalidate existing sessions for that user.
 - Parameterized queries only; transactions for multi-statement operations (e.g., pharmacy + employee creation, verification status + audit).
 - Verification documents stored outside public paths with type/size restrictions; served only to authorized admins and the owning pharmacy.
 - Secrets via `.env` (gitignored) with a committed `.env.example` of placeholders.
