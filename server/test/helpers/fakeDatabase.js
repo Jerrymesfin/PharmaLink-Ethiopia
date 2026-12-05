@@ -10,6 +10,7 @@ export class FakeDatabase {
   listings = new Map();
   verificationDocuments = new Map();
   auditLogs = new Map();
+  reports = new Map();
   nextId = 1;
   nextMedicineId = 1;
   nextDocumentId = 1;
@@ -59,6 +60,7 @@ export class FakeDatabase {
       if ([...this.users.values()].some((user) => user.email === params[0])) throw duplicateEntry();
       const user = await this.addUser({
         email: params[0], passwordHash: params[1], fullName: params[2], phone: params[3],
+        role: sql.includes("'pharmacy_employee'") ? 'pharmacy_employee' : 'customer',
       });
       return [{ insertId: user.id, affectedRows: 1 }];
     }
@@ -189,9 +191,12 @@ export class FakeDatabase {
     }
     if (sql.startsWith('INSERT INTO audit_logs')) {
       const id = this.nextId++;
+      const literalEntity = sql.includes("'pharmacy'") || sql.includes("'report'");
+      const entityIndex = literalEntity ? 2 : 1;
       this.auditLogs.set(id, {
-        id, admin_user_id: params[0], action: params[1], entity_type: params[2],
-        entity_id: params[2], details: JSON.parse(params[3]), created_at: new Date(),
+        id, admin_user_id: params[0], action: literalEntity ? params[1] : 'account.updated',
+        entity_type: literalEntity ? (sql.includes("'pharmacy'") ? 'pharmacy' : 'report') : 'user',
+        entity_id: params[entityIndex], details: params[entityIndex + 1] == null ? null : JSON.parse(params[entityIndex + 1]), created_at: new Date(),
       });
       return [{ insertId: id, affectedRows: 1 }];
     }
@@ -261,7 +266,9 @@ export class FakeDatabase {
     if (sql.startsWith('SELECT l.id, l.price')) {
       return [[...this.listings.values()].filter((listing) => {
         const pharmacy = this.pharmacies.get(listing.pharmacy_id);
-        return listing.medicine_id === params[0] && listing.is_active && pharmacy?.verification_status === 'approved';
+        return listing.medicine_id === params[0] && listing.is_active
+          && this.medicines.get(listing.medicine_id)?.is_active
+          && pharmacy?.verification_status === 'approved';
       }).map((listing) => {
         const pharmacy = this.pharmacies.get(listing.pharmacy_id);
         return {
@@ -317,16 +324,22 @@ export class FakeDatabase {
         snapshot = {
           users: new Map([...this.users].map(([id, row]) => [id, { ...row }])),
           pharmacies: new Map([...this.pharmacies].map(([id, row]) => [id, { ...row }])),
+          employees: new Map([...this.employees].map(([id, row]) => [id, { ...row }])),
+          listings: new Map([...this.listings].map(([id, row]) => [id, { ...row }])),
           verificationDocuments: new Map([...this.verificationDocuments].map(([id, row]) => [id, { ...row }])),
           auditLogs: new Map([...this.auditLogs].map(([id, row]) => [id, { ...row }])),
+          reports: new Map([...this.reports].map(([id, row]) => [id, { ...row }])),
         };
       },
       commit: async () => { snapshot = undefined; },
       rollback: async () => {
         this.users = snapshot.users;
         this.pharmacies = snapshot.pharmacies;
+        this.employees = snapshot.employees;
+        this.listings = snapshot.listings;
         this.verificationDocuments = snapshot.verificationDocuments;
         this.auditLogs = snapshot.auditLogs;
+        this.reports = snapshot.reports;
         snapshot = undefined;
       },
       release() {},

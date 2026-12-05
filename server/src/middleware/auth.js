@@ -24,6 +24,11 @@ export async function authenticate(req, res, next) {
   }
 }
 
+export function optionalAuthenticate(req, res, next) {
+  if (!req.cookies.pharmalink_session) return next();
+  return authenticate(req, res, next);
+}
+
 export function authorize(...roles) {
   return (req, res, next) => {
     if (!roles.includes(req.user?.role)) {

@@ -11,6 +11,8 @@ import { medicinesRouter } from './modules/medicines/routes.js';
 import { pharmaciesRouter } from './modules/pharmacies/routes.js';
 import { listingsRouter } from './modules/listings/routes.js';
 import { employeesRouter } from './modules/employees/routes.js';
+import { reportsRouter } from './modules/reports/routes.js';
+import { adminRouter } from './modules/admin/routes.js';
 
 export function createApp({ dbPool = pool } = {}) {
   const app = express();
@@ -43,6 +45,8 @@ export function createApp({ dbPool = pool } = {}) {
   app.use('/api/pharmacies', pharmaciesRouter);
   app.use('/api/listings', listingsRouter);
   app.use('/api', employeesRouter);
+  app.use('/api/reports', reportsRouter);
+  app.use('/api/admin', adminRouter);
   app.use('/api', notFound);
   app.use(errorHandler);
   return app;
