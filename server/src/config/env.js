@@ -28,6 +28,7 @@ export const env = {
   clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
+  uploadDir: process.env.UPLOAD_DIR ?? path.join(serverRoot, 'uploads', 'verification'),
   db: {
     host: process.env.DB_HOST ?? 'localhost',
     port: integer('DB_PORT', 3306),
