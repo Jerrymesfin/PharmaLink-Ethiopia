@@ -95,15 +95,15 @@ export async function updateOwned(pool, ownerUserId, data) {
 
 export async function adminList(pool, { status, page, limit }) {
   const params = status ? [status] : [];
+  const where = status ? 'WHERE p.verification_status = ?' : '';
+  const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total FROM pharmacies p ${where}`, params);
   const [rows] = await pool.query(
-    `SELECT p.*, u.email AS owner_email, u.full_name AS owner_name,
-       COUNT(*) OVER() AS total_count
+    `SELECT p.*, u.email AS owner_email, u.full_name AS owner_name
      FROM pharmacies p JOIN users u ON u.id = p.owner_user_id
-     ${status ? 'WHERE p.verification_status = ?' : ''}
+     ${where}
      ORDER BY p.created_at DESC LIMIT ? OFFSET ?`,
     [...params, limit, (page - 1) * limit],
   );
-  const total = rows.length > 0 ? Number(rows[0].total_count) : 0;
   return {
     pharmacies: rows.map((pharmacy) => ({
       ...pharmacyJson(pharmacy, { internal: true }),

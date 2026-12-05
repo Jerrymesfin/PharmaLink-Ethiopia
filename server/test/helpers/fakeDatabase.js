@@ -204,6 +204,38 @@ export class FakeDatabase {
       });
       return [{ insertId: medicine.id, affectedRows: 1 }];
     }
+    if (sql.startsWith('SELECT COUNT(*) AS total FROM medicines m')) {
+      const hasQuery = sql.includes('m.name LIKE ?');
+      const hasCity = sql.includes('p.city = ?');
+      let rows = [...this.medicines.values()].filter((medicine) => medicine.is_active);
+      if (hasQuery) {
+        const query = params[0].slice(1, -1).toLowerCase();
+        rows = rows.filter((medicine) => [medicine.name, medicine.description, medicine.strength, medicine.dosage_form]
+          .some((value) => value?.toLowerCase().includes(query)));
+      }
+      if (hasCity) {
+        rows = rows.filter((medicine) => [...this.listings.values()].some((listing) => {
+          const pharmacy = this.pharmacies.get(listing.pharmacy_id);
+          return listing.medicine_id === medicine.id && listing.is_active
+            && pharmacy?.verification_status === 'approved' && pharmacy.city === params[hasQuery ? 4 : 0];
+        }));
+      }
+      return [[{ total: rows.length }]];
+    }
+    if (sql.startsWith('SELECT COUNT(*) AS total FROM medicines')) {
+      let rows = [...this.medicines.values()];
+      if (sql.includes('name LIKE ?')) {
+        const query = params[0].slice(1, -1).toLowerCase();
+        rows = rows.filter((medicine) => [medicine.name, medicine.strength, medicine.dosage_form]
+          .some((value) => value.toLowerCase().includes(query)));
+      }
+      return [[{ total: rows.length }]];
+    }
+    if (sql.startsWith('SELECT COUNT(*) AS total FROM pharmacies p')) {
+      const rows = [...this.pharmacies.values()].filter((pharmacy) =>
+        !sql.includes('WHERE p.verification_status = ?') || pharmacy.verification_status === params[0]);
+      return [[{ total: rows.length }]];
+    }
     if (sql.includes('FROM medicines m')) {
       const hasQuery = sql.includes('m.name LIKE ?');
       const hasCity = sql.includes('p.city = ?');
@@ -224,8 +256,7 @@ export class FakeDatabase {
       }
       const offset = Number(params.at(-1));
       const limit = Number(params.at(-2));
-      const total = rows.length;
-      return [rows.slice(offset, offset + limit).map((row) => ({ ...row, total_count: total }))];
+      return [rows.slice(offset, offset + limit)];
     }
     if (sql.startsWith('SELECT l.id, l.price')) {
       return [[...this.listings.values()].filter((listing) => {
@@ -244,16 +275,15 @@ export class FakeDatabase {
       let rows = [...this.medicines.values()];
       if (sql.includes('WHERE id = ?')) rows = rows.filter((medicine) => medicine.id === params[0]);
       if (sql.includes('AND is_active = TRUE')) rows = rows.filter((medicine) => medicine.is_active);
-      if (sql.includes('COUNT(*) OVER()')) {
+      if (sql.includes('LIMIT ? OFFSET ?')) {
         if (sql.includes('name LIKE ?')) {
           const query = params[0].slice(1, -1).toLowerCase();
           rows = rows.filter((medicine) => [medicine.name, medicine.strength, medicine.dosage_form]
             .some((value) => value.toLowerCase().includes(query)));
         }
-        const total = rows.length;
         const offset = Number(params.at(-1));
         const limit = Number(params.at(-2));
-        rows = rows.slice(offset, offset + limit).map((row) => ({ ...row, total_count: total }));
+        rows = rows.slice(offset, offset + limit);
       }
       return [rows];
     }

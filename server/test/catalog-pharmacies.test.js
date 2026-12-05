@@ -81,6 +81,9 @@ test('anonymous medicine search supports keywords, location filtering, and empty
   assert.equal(empty.status, 200);
   assert.deepEqual(empty.body.medicines, []);
   assert.equal(empty.body.pagination.total, 0);
+  const beyondLastPage = await context.send('get', '/api/medicines/search').query({ page: 3, limit: 1 });
+  assert.equal(beyondLastPage.body.pagination.total, 2);
+  assert.deepEqual(beyondLastPage.body.medicines, []);
 
   const invalid = await context.send('get', '/api/medicines/search').query({ page: 0 });
   assert.equal(invalid.status, 400);
@@ -165,6 +168,13 @@ test('verification rejects without a reason and approval writes an audit record'
   const registration = await registerPharmacy(context);
   const pharmacyId = registration.body.pharmacy.id;
   await createAccount(context, 'admin@example.com', 'admin');
+  const queue = await context.send('get', '/api/pharmacies/admin').query({ status: 'pending' });
+  assert.equal(queue.status, 200);
+  assert.equal(queue.body.pagination.total, 1);
+  const review = await context.send('get', `/api/pharmacies/admin/${pharmacyId}`);
+  assert.equal(review.status, 200);
+  assert.equal(review.body.pharmacy.documents.length, 1);
+  assert.equal(review.body.pharmacy.owner.email, 'owner@example.com');
 
   const rejectedWithoutReason = await context.send('post', `/api/pharmacies/admin/${pharmacyId}/verify`)
     .send({ decision: 'reject' });
@@ -178,7 +188,6 @@ test('verification rejects without a reason and approval writes an audit record'
   const audit = [...context.db.auditLogs.values()][0];
   assert.equal(audit.action, 'pharmacy.approved');
   assert.equal(audit.entity_id, pharmacyId);
-
   const repeated = await context.send('post', `/api/pharmacies/admin/${pharmacyId}/verify`)
     .send({ decision: 'reject', rejectionReason: 'Changed decision' });
   assert.equal(repeated.status, 409);

@@ -1,4 +1,5 @@
 import { ApiError } from '../../utils/ApiError.js';
+import { listPublicByMedicine } from '../listings/service.js';
 
 const columns = 'id, name, description, strength, dosage_form, is_active, created_at, updated_at';
 
@@ -34,17 +35,18 @@ export async function search(pool, { q, city, page, limit }) {
     )`);
     params.push(city);
   }
-  params.push(limit, (page - 1) * limit);
+  const [[{ total }]] = await pool.query(
+    `SELECT COUNT(*) AS total FROM medicines m WHERE ${conditions.join(' AND ')}`,
+    params,
+  );
   const [rows] = await pool.query(
-    `SELECT ${columns.split(', ').map((column) => `m.${column}`).join(', ')},
-            COUNT(*) OVER() AS total_count
+    `SELECT ${columns.split(', ').map((column) => `m.${column}`).join(', ')}
      FROM medicines m
      WHERE ${conditions.join(' AND ')}
      ORDER BY m.name, m.strength
      LIMIT ? OFFSET ?`,
-    params,
+    [...params, limit, (page - 1) * limit],
   );
-  const total = rows.length > 0 ? Number(rows[0].total_count) : 0;
   return {
     medicines: rows.map(medicineJson),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
@@ -57,34 +59,10 @@ export async function getPublicById(pool, id) {
     [id],
   );
   if (!medicine) throw new ApiError(404, 'Medicine not found');
-  const [listings] = await pool.query(
-    `SELECT l.id, l.price, l.availability_status, l.available_quantity, l.availability_updated_at,
-            p.id AS pharmacy_id, p.name AS pharmacy_name, p.address, p.city, p.phone,
-            p.operating_hours, p.verification_status
-     FROM listings l
-     JOIN pharmacies p ON p.id = l.pharmacy_id
-     WHERE l.medicine_id = ? AND l.is_active = TRUE AND p.verification_status = 'approved'
-     ORDER BY l.price, p.name`,
-    [id],
-  );
+  const listings = await listPublicByMedicine(pool, id);
   return {
     ...medicineJson(medicine),
-    listings: listings.map((listing) => ({
-      id: listing.id,
-      price: listing.price,
-      availabilityStatus: listing.availability_status,
-      availableQuantity: listing.available_quantity,
-      availabilityUpdatedAt: listing.availability_updated_at,
-      pharmacy: {
-        id: listing.pharmacy_id,
-        name: listing.pharmacy_name,
-        address: listing.address,
-        city: listing.city,
-        phone: listing.phone,
-        operatingHours: listing.operating_hours,
-        verificationStatus: listing.verification_status,
-      },
-    })),
+    listings,
   };
 }
 
@@ -96,14 +74,14 @@ export async function adminSearch(pool, { q, page, limit }) {
     const pattern = `%${escapeLike(q)}%`;
     params.push(pattern, pattern, pattern);
   }
-  params.push(limit, (page - 1) * limit);
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+  const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total FROM medicines ${where}`, params);
   const [rows] = await pool.query(
-    `SELECT ${columns}, COUNT(*) OVER() AS total_count FROM medicines
-     ${conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''}
+    `SELECT ${columns} FROM medicines
+     ${where}
      ORDER BY name, strength LIMIT ? OFFSET ?`,
-    params,
+    [...params, limit, (page - 1) * limit],
   );
-  const total = rows.length > 0 ? Number(rows[0].total_count) : 0;
   return {
     medicines: rows.map(medicineJson),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
