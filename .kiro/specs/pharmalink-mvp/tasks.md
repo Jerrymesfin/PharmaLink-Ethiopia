@@ -40,42 +40,42 @@ React (Vite) + Express + MySQL modular monolith implementing the PharmaLink Ethi
 
   _Requirements: 2.4, 2.5, 9.4_
 
-- [ ] 5. Medicines catalog and public search
-  - [ ] 5.1 Implement `medicines` module: public search by name/keyword with location filtering of listing pharmacies; admin CRUD with uniqueness and deactivation rules
-  - [ ] 5.2 API tests: anonymous search, empty results, non-admin catalog management denied, deactivate prevents new listings
+- [x] 5. Medicines catalog and public search
+  - [x] 5.1 Implement `medicines` module: public search by name/keyword with location filtering of listing pharmacies; admin CRUD with uniqueness and deactivation rules
+  - [x] 5.2 API tests: anonymous search, empty results, non-admin catalog management denied, deactivate prevents new listings
 
   _Requirements: 1.1–1.4, 1.8, 6.1–6.4_
 
-- [ ] 6. Pharmacies and verification
-  - [ ] 6.1 Implement `pharmacies` module: owner registration creating status Pending with document upload (type/size restricted, stored outside public paths), profile updates, own status view
-  - [ ] 6.2 Implement admin verification endpoints: review submission + documents, approve, reject with required reason; record audit log entries transactionally
-  - [ ] 6.3 Implement public pharmacy details endpoint (name, address, contact, hours, verification status) and document access restricted to admin/owning pharmacy
-  - [ ] 6.4 API tests: pending status on registration, only approved pharmacies' listings public, rejection reason required, document access denied to others
+- [x] 6. Pharmacies and verification
+  - [x] 6.1 Implement `pharmacies` module: owner registration creating status Pending with document upload (type/size restricted, stored outside public paths), profile updates, own status view
+  - [x] 6.2 Implement admin verification endpoints: review submission + documents, approve, reject with required reason; record audit log entries transactionally
+  - [x] 6.3 Implement public pharmacy details endpoint (name, address, contact, hours, verification status) and document access restricted to admin/owning pharmacy
+  - [x] 6.4 API tests: pending status on registration, only approved pharmacies' listings public, rejection reason required, document access denied to others
 
   _Requirements: 3.1–3.7, 7.3, 10.6_
 
-- [ ] 7. Listings module
-  - [ ] 7.1 Implement `listings` module: pharmacy-scoped create (catalog medicine required, price + availability required), update price, update availability/quantity with `availability_updated_at` timestamp, deactivate
-  - [ ] 7.2 Public listing queries: listings per medicine with price and last-update time, only from approved pharmacies and active listings
-  - [ ] 7.3 API tests: invalid listing data rejected, cross-pharmacy listing access denied, catalog FK enforced, timestamp updates on availability change
+- [x] 7. Listings module
+  - [x] 7.1 Implement `listings` module: pharmacy-scoped create (catalog medicine required, price + availability required), update price, update availability/quantity with `availability_updated_at` timestamp, deactivate
+  - [x] 7.2 Public listing queries: listings per medicine with price and last-update time, only from approved pharmacies and active listings
+  - [x] 7.3 API tests: invalid listing data rejected, cross-pharmacy listing access denied, catalog FK enforced, timestamp updates on availability change
 
   _Requirements: 5.1–5.6, 1.5, 3.6_
 
-- [ ] 8. Employees module
-  - [ ] 8.1 Implement `employees` module: owner-scoped employee account creation with permissions, listing of employees, deactivation revoking access
-  - [ ] 8.2 API tests: only owner manages employees, deactivated employee denied dashboard access, employee permission boundaries
+- [x] 8. Employees module
+  - [x] 8.1 Implement `employees` module: owner-scoped employee account creation with permissions, listing of employees, deactivation revoking access
+  - [x] 8.2 API tests: only owner manages employees, deactivated employee denied dashboard access, employee permission boundaries
 
   _Requirements: 4.2, 4.3, 4.5, 9.4_
 
-- [ ] 9. Reports and admin module
-  - [ ] 9.1 Implement `reports` module: authenticated-optional submission, admin listing, status/action updates with audit records
-  - [ ] 9.2 Implement `admin` module: account management (customers/pharmacies), audit log viewing, all endpoints admin-only
-  - [ ] 9.3 API tests: report submission and lifecycle, non-admin denial across admin endpoints, audit records written
+- [x] 9. Reports and admin module
+  - [x] 9.1 Implement `reports` module: authenticated-optional submission, admin listing, status/action updates with audit records
+  - [x] 9.2 Implement `admin` module: account management (customers/pharmacies), audit log viewing, all endpoints admin-only
+  - [x] 9.3 API tests: report submission and lifecycle, non-admin denial across admin endpoints, audit records written
 
   _Requirements: 8.1–8.3, 7.1, 7.2, 7.4, 7.5_
 
-- [ ] 10. Authorization test matrix
-  - [ ] 10.1 Systematic test sweep over all protected endpoints × roles (anonymous, customer, foreign pharmacy owner, own pharmacy employee, admin) asserting allow/deny
+- [x] 10. Authorization test matrix
+  - [x] 10.1 Systematic test sweep over all protected endpoints × roles (anonymous, customer, foreign pharmacy owner, own pharmacy employee, admin) asserting allow/deny
 
   _Requirements: 4.4, 6.4, 7.5, 9.3–9.5_
 

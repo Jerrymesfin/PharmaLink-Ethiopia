@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Dashboard — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F5B',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#065F46',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#E7F4EB',
+        'on-primary-container': '#065F46',
+        'secondary': '#14B8A6',
+        'on-secondary': '#172B24',
+        'secondary-container': '#F2FFFB',
+        'on-secondary-container': '#003731',
+        'background': '#F8FAFC',
+        'on-background': '#172B24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B24',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Pharmacy Portal Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <button type="button" aria-label="Open pharmacy menu" class="w-10 h-10 inline-flex items-center justify-center rounded border border-border bg-surface text-on-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Selam Pharmacy</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary leading-none">Approved</span>
+          </div>
+        </div>
+
+        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">AK</div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Primary Action -->
+      <a href="#" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 bg-primary hover:bg-primary-dark text-on-primary rounded">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Add medicine listing</span>
+      </a>
+
+      <!-- 2x2 KPI Grid -->
+      <section aria-label="Inventory summary" class="grid grid-cols-2 gap-gutter-sm">
+        <article class="p-gutter-md bg-surface border border-border rounded-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total listings</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">142</p>
+        </article>
+        <article class="p-gutter-md bg-surface border border-border rounded-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">In stock</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">128</p>
+        </article>
+        <article class="p-gutter-md bg-surface border border-border rounded-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Low stock</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">9</p>
+        </article>
+        <article class="p-gutter-md bg-surface border border-border rounded-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Out of stock</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">5</p>
+        </article>
+      </section>
+
+      <!-- Recent Updates (Card List) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recent updates</h1>
+          <a href="#" class="font-label text-label-md text-primary">View all</a>
+        </div>
+
+        <div class="bg-surface border border-border rounded-md divide-y divide-border">
+          <div class="p-gutter-md flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Amoxicillin 500 mg</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Qty 48 · 2h ago</p>
+            </div>
+            <div class="text-right">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">ETB 145.00</p>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm mt-1">In stock</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Omeprazole 20 mg</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Qty 6 · 6h ago</p>
+            </div>
+            <div class="text-right">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">ETB 120.00</p>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm mt-1">Low stock</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+</body></html>

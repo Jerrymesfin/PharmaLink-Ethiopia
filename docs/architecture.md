@@ -359,6 +359,11 @@ Initial roles:
 - Pharmacy employees can only access authorized pharmacy functionality.
 - Administrators can access authorized administrative functionality.
 - Users must not access another user's private resources without permission.
+- Pharmacy employee permissions use `view_listings` and `manage_listings`; owners bypass employee permission checks.
+- Deactivating an employee also invalidates their existing sessions by incrementing their user token version.
+- Reports accept anonymous submissions; a supplied session cookie is still validated and linked to the report.
+- Administrators cannot modify administrator accounts or their own account through account management; account status changes invalidate existing sessions.
+- Report status changes and account updates are committed with their audit records in one transaction.
 
 Authorization must be enforced on the backend.
 

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users &amp; Pharmacies — PharmaLink Ethiopia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F5B',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#065F46',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#E7F4EB',
+        'on-primary-container': '#065F46',
+        'secondary': '#14B8A6',
+        'on-secondary': '#172B24',
+        'secondary-container': '#F2FFFB',
+        'on-secondary-container': '#003731',
+        'background': '#F8FAFC',
+        'on-background': '#172B24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B24',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar Navigation (Identical Admin Shell) -->
+    <aside class="w-64 bg-surface border-r border-border flex flex-col justify-between shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-border flex items-center gap-2.5">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#087F5B"></rect>
+            <path d="M14.5 10.5H17.5V13.5H20.5V16.5H17.5V19.5H14.5V16.5H11.5V13.5H14.5V10.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">PharmaLink</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text leading-none">Administration</span>
+          </div>
+        </div>
+
+        <nav aria-label="Administration portal navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">Verifications</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">7</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+            <span data-design-text-token="label-lg">Medicine catalog</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Users &amp; pharmacies</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">Platform reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">SA</div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Samuel Assefa</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Platform Admin</span>
+          </div>
+        </div>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Users &amp; pharmacies</h1>
+        <a href="#" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 bg-surface hover:bg-surface-variant text-on-surface border border-border rounded transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Review 7 pending requests</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full">
+        <!-- Tabs + Search -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div role="tablist" class="inline-flex bg-surface border border-border rounded-md p-1 gap-1">
+            <button type="button" role="tab" aria-selected="true" class="px-gutter-md py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">Pharmacies (64)</button>
+            <button type="button" role="tab" aria-selected="false" class="px-gutter-md py-2 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">Customers (1,840)</button>
+          </div>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full sm:w-80">
+            <span class="sr-only">Search accounts</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-secondary-text absolute left-3 pointer-events-none">search</span>
+              <input type="search" placeholder="Search pharmacy, owner, or city..." class="w-full pl-10 pr-3 py-2 bg-surface text-on-surface placeholder:text-secondary-text border border-border rounded text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </label>
+        </div>
+
+        <!-- Active Tab Panel: Pharmacies -->
+        <div role="tabpanel" class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-variant border-b border-border">
+                  <th scope="col" class="py-3 px-gutter-lg font-label text-label-md text-on-surface-variant">Pharmacy</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant">Owner &amp; Contact</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant">Location</th>
+                  <th scope="col" class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant">Account status</th>
+                  <th scope="col" class="py-3 px-gutter-lg font-label text-label-md text-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-on-surface">Selam Community Pharmacy</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Abebe Kebede</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">+251 11 662 4890</p>
+                  </td>
+                  <td class="py-3.5 px-gutter-md font-body text-body-md text-on-surface-variant">Bole, Addis Ababa</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg text-right whitespace-nowrap">
+                    <a href="#" class="font-label text-label-md text-primary hover:text-primary-dark mr-3">View details</a>
+                    <a href="#" class="font-label text-label-md text-error hover:opacity-80">Suspend</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-on-surface">Tena Care Pharmacy</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Marta Hailu</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">+251 11 551 9034</p>
+                  </td>
+                  <td class="py-3.5 px-gutter-md font-body text-body-md text-on-surface-variant">Kirkos, Addis Ababa</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg text-right whitespace-nowrap">
+                    <a href="#" class="font-label text-label-md text-primary hover:text-primary-dark mr-3">View details</a>
+                    <a href="#" class="font-label text-label-md text-error hover:opacity-80">Suspend</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-lg font-title text-title-md text-on-surface">Lemi Kura Pharmacy</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Yohannes Bekele</p>
+                    <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">+251 91 304 8812</p>
+                  </td>
+                  <td class="py-3.5 px-gutter-md font-body text-body-md text-on-surface-variant">Lemi Kura, Addis Ababa</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-lg text-right whitespace-nowrap">
+                    <a href="#" class="font-label text-label-md text-primary hover:text-primary-dark">Review verification</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inactive Tab Panel (Hidden per progressive disclosure) -->
+        <div role="tabpanel" hidden></div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

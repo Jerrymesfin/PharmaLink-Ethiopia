@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selam Community Pharmacy — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F5B',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#065F46',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#E7F4EB',
+        'on-primary-container': '#065F46',
+        'secondary': '#14B8A6',
+        'on-secondary': '#172B24',
+        'secondary-container': '#F2FFFB',
+        'on-secondary-container': '#003731',
+        'background': '#F8FAFC',
+        'on-background': '#172B24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B24',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Navigation Header (Identical Mobile Shell) -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#087F5B"></rect>
+            <path d="M14.5 10.5H17.5V13.5H20.5V16.5H17.5V19.5H14.5V16.5H11.5V13.5H14.5V10.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PharmaLink</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <a href="#" class="px-3 py-1.5 bg-surface border border-border rounded font-label text-label-md text-on-surface">Log in</a>
+          <button type="button" aria-label="Open navigation menu" class="w-10 h-10 inline-flex items-center justify-center rounded border border-border bg-surface text-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md">
+      <!-- Pharmacy Header Card -->
+      <section class="bg-surface border-b border-border px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to results</span>
+        </a>
+
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Selam Community Pharmacy</h1>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+          </span>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Open until 21:00</span>
+          </span>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Bole Sub-city, Woreda 03, Near Edna Mall, Addis Ababa
+        </p>
+
+        <a href="tel:+251116624890" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full mt-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 bg-primary hover:bg-primary-dark text-on-primary rounded">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Call +251 11 662 4890</span>
+        </a>
+      </section>
+
+      <!-- Operating Hours & Location -->
+      <section class="px-gutter-md flex flex-col gap-gutter-sm">
+        <div class="bg-surface border border-border rounded-md p-gutter-md flex flex-col gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hours &amp; Location</h2>
+          <div class="flex justify-between font-body text-body-sm text-on-surface">
+            <span>Mon – Sat</span>
+            <span class="font-mono tabular-nums">08:00 – 21:00</span>
+          </div>
+          <div class="flex justify-between font-body text-body-sm text-on-surface">
+            <span>Sunday</span>
+            <span class="font-mono tabular-nums">09:00 – 18:00</span>
+          </div>
+          <a href="#" class="mt-1 inline-flex items-center justify-center gap-1.5 py-2 bg-background border border-border rounded font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+            <span>Open in Maps</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Card-based Listed Medicines -->
+      <section class="px-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Listed medicines (5)</h2>
+
+        <div class="bg-surface border border-border rounded-md divide-y divide-border">
+          <div class="p-gutter-md flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-primary">Amoxicillin 500 mg</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Capsule · Updated 2h ago</p>
+            </div>
+            <div class="text-right">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">ETB 145.00</p>
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm mt-1">In stock</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Metformin 850 mg</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tablet · Updated 4h ago</p>
+            </div>
+            <div class="text-right">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">ETB 210.00</p>
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm mt-1">In stock</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Omeprazole 20 mg</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Capsule · Updated 6h ago</p>
+            </div>
+            <div class="text-right">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">ETB 120.00</p>
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm mt-1">Low stock</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Footer (Identical Mobile Shell) -->
+    <footer class="mt-gutter-xl bg-surface border-t border-border px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PharmaLink Ethiopia</span>
+      <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">+251 11 550 2400 · support@pharmalink.et</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Displayed availability does not guarantee stock; call to confirm.</p>
+    </footer>
+
+  </div>
+
+
+</body></html>
