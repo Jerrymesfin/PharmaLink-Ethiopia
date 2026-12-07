@@ -10,6 +10,7 @@ export const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: env.db.connectionLimit,
   namedPlaceholders: true,
+ allowPublicKeyRetrieval: true,
 });
 
 export async function closePool() {

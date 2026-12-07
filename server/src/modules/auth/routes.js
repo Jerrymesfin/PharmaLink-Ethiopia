@@ -5,6 +5,8 @@ import { validate } from '../../middleware/validate.js';
 import * as controller from './controller.js';
 import { loginSchema, registerSchema } from './validation.js';
 
+
+
 export const authRouter = Router();
 
 const authLimiter = rateLimit({

@@ -41,3 +41,12 @@ Desktop.ini
 *.sqlite
 *.sqlite3
 *.db
+
+
+# Private pharmacy documents
+server/uploads/
+uploads/
+
+# Additional build output
+client/dist/
+server/dist/
